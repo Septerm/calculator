@@ -1,0 +1,121 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+@font-face {
+    font-family: 'silkscreen';
+    src: url(./fonts/Silkscreen-Regular.ttf) format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'digitaldream';
+    src: url(./fonts/digital-dream.regular.ttf) format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    height: 100vh;
+    background-color: #ebe780;
+}
+
+header, footer {
+    padding: 1rem;
+}
+
+header #title {
+
+    font-family: 'silkscreen', sans-serif;
+    color: #424141;
+}
+
+
+
+#container {
+    
+    background-color:rgb(39, 37, 37) ;
+    border: 0.3rem solid white ;
+    border-radius: 3rem;
+    padding: 3.2rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2.5rem;
+    box-shadow:  0 0.4rem 0.3rem #535353;
+}
+
+
+#screen {
+    background-color: rgb(86, 197, 132);
+    font-family: 'digitaldream';
+    border-radius: 1rem;
+    width: 17rem;
+    height: 6rem;
+    padding: 1rem;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    font-size: 1.5rem;
+    box-shadow:  inset 0 0.4rem 0.3rem #535353;
+}
+
+
+#buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.button-row {
+    display: flex;
+    gap: 0.5rem;
+}
+
+button {
+
+    width: 4rem;
+    height: 4rem;
+    border-radius: 1rem;
+}
+
+.number {
+    background-color: rgb(116, 142, 148);
+    color: rgb(238, 235, 228);
+    font-size: 2rem;
+}
+
+.operator{
+    background-color: rgb(226, 174, 62);
+    color: rgb(238, 235, 228);
+    font-size: 2rem;
+}
+
+#equal {
+    flex: 1;
+    background-color: rgb(224, 95, 44);
+}
+
+footer {
+    
+    text-align: center;
+    font-weight: bold;
+    
+}
+
+footer img {
+
+    filter: invert(16%) sepia(3%) saturate(163%) brightness(97%) contrast(84%);
+    width: 2.5rem;
+}
+
