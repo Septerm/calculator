@@ -1,6 +1,6 @@
 // Variables
 
-let firstNumber = '';
+let firstNumber = 0;
 let secondNumber = 0;
 let operation = '';
 let isFirstNumber = true;
@@ -57,27 +57,29 @@ function operate(firstNumber, secondNumber, operation) {
 
 btns.addEventListener('click', (e) => {
     
+
     if(e.target.classList.contains('number')) {
 
+        // Allows user to enter digits for second number
         if(isSecondNumber) {
             screen.textContent = screen.textContent + e.target.textContent;
         }
         
-       
+        // Allows user to enter first digit for second number
         if (isFirstNumber && isOperatorSelected) {
             isFirstNumber = false;
             isSecondNumber = true;
             screen.textContent = e.target.textContent;
         }
         
-        
+        // Allows user to enter the first number 
         if(isFirstNumber) {
             if (screen.textContent == 0) {
-                 
+                // Allows user to enter the first digit for the first number 
                 screen.textContent = e.target.textContent;
             }
             else {
-                
+                // Allows user to enter digits for first number
                 screen.textContent = screen.textContent + e.target.textContent;
             }
         } 
@@ -86,16 +88,17 @@ btns.addEventListener('click', (e) => {
 
     if(e.target.classList.contains('operator')) {
 
+        // Stores the first number once the operator has been click for the first time 
         if(!isOperatorSelected) {
-            
+
             isOperatorSelected = true;
 
             if(isFirstNumber) {
                 firstNumber = Number(screen.textContent);
             }
-        } 
-        else if (isSecondNumber && isOperatorSelected) {
-
+        }  
+        else if (isSecondNumber && isOperatorSelected) { 
+            // Computes and stores the answer as the new first number and allows user to enter new second number
             secondNumber = Number(screen.textContent);
             screen.textContent = operate(firstNumber, secondNumber, operation)
             firstNumber = operate(firstNumber, secondNumber, operation);
@@ -118,6 +121,19 @@ btns.addEventListener('click', (e) => {
                 operation = '/';
                 break;
         }
+    }
+
+    if (e.target.id == 'clear') {
+
+        firstNumber = 0;
+        secondNumber = 0;
+        operation = '';
+        isFirstNumber = true;
+        isSecondNumber = false;
+        isOperatorSelected = false;
+        screen.textContent = 0;
+        
+
     }
 
    

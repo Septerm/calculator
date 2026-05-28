@@ -89,7 +89,7 @@ button {
     border-radius: 1rem;
 }
 
-.number {
+.number, #clear {
     background-color: rgb(116, 142, 148);
     color: rgb(238, 235, 228);
     font-size: 2rem;
