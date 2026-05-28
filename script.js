@@ -105,6 +105,7 @@ btns.addEventListener('click', (e) => {
 
             isSecondNumber = false;
             isFirstNumber = true
+            
         }
 
         switch (e.target.textContent) {
@@ -120,6 +121,9 @@ btns.addEventListener('click', (e) => {
             case '/':
                 operation = '/';
                 break;
+            default:
+                sc
+
         }
     }
 
@@ -134,6 +138,20 @@ btns.addEventListener('click', (e) => {
         screen.textContent = 0;
         
 
+    }
+
+    if(e.target.id == 'equal') {
+
+        if( isSecondNumber && isOperatorSelected) {
+            secondNumber = Number(screen.textContent);
+            screen.textContent = operate(firstNumber, secondNumber, operation)
+            firstNumber = operate(firstNumber, secondNumber, operation);
+
+            isSecondNumber = false;
+            isFirstNumber = true
+        
+
+        }
     }
 
    

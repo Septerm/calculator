@@ -95,7 +95,7 @@ button {
     font-size: 2rem;
 }
 
-.operator{
+.operator, #equal{
     background-color: rgb(226, 174, 62);
     color: rgb(238, 235, 228);
     font-size: 2rem;
@@ -118,4 +118,6 @@ footer img {
     filter: invert(16%) sepia(3%) saturate(163%) brightness(97%) contrast(84%);
     width: 2.5rem;
 }
+
+
 
