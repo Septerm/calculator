@@ -19,22 +19,43 @@ const screen = document.querySelector('#screen');
 // Maths Operation functions 
 
 function add(num1 , num2) {
-    return num1 + num2;
+
+    if (Number.isInteger(num1) && Number.isInteger(num2)) {
+        return num1 + num2;
+    } else {
+        return (num1 + num2).toFixed(6);
+    }
+
+        
 }
 
 
 function subtract(num1, num2) {
-    return num1 - num2;
+
+    if (Number.isInteger(num1) && Number.isInteger(num2)) {
+        return num1 - num2;
+    } else {
+        return (num1 - num2).toFixed(6);
+    }
+   
 }
 
 
 function multiply(num1, num2) {
-    return num1 * num2;
+    if (Number.isInteger(num1) && Number.isInteger(num2)) {
+        return num1 * num2;
+    } else {
+        return (num1 * num2).toFixed(6);
+    }
 }
 
 function divide(num1, num2) {
-    if (num2 == 0) return "Error"
-    return num1 / num2;
+    
+    if (Number.isInteger(num1) && Number.isInteger(num2)) {
+        return num1 / num2;
+    } else {
+        return (num1 / num2).toFixed(6);
+    }
 }
 
 
@@ -43,16 +64,16 @@ function operate(firstNumber, secondNumber, operation) {
     switch (operation) {
 
         case '+':
-            return add(firstNumber , secondNumber).toFixed(5);
+            return add(firstNumber , secondNumber);
             break;
         case '-':
-            return subtract(firstNumber, secondNumber).toFixed(5);
+            return subtract(firstNumber, secondNumber);
             break;
         case 'x':
-            return multiply(firstNumber, secondNumber).toFixed(5);
+            return multiply(firstNumber, secondNumber);
             break;
         case '/':
-            return divide(firstNumber, secondNumber).toFixed(5);
+            return divide(firstNumber, secondNumber);
             break;
     }
 
@@ -70,7 +91,14 @@ btns.addEventListener('click', (e) => {
         }
         // Allows user to enter digits for second number
         if(isSecondNumber) {
-            screen.textContent = screen.textContent + e.target.textContent;
+
+            if(screen.textContent == 0 && !isfloat) {
+                screen.textContent = e.target.textContent;
+            }
+            else {
+                screen.textContent = screen.textContent + e.target.textContent;
+            }
+            
         }
         
         // Allows user to enter first digit for second number
