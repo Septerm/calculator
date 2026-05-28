@@ -22,7 +22,11 @@ function add(num1 , num2) {
 
     if (Number.isInteger(num1) && Number.isInteger(num2)) {
         return num1 + num2;
-    } else {
+    } 
+    else if (Number.isInteger(num1 + num2)) {
+        return num1 + num2;
+    }
+    else {
         return (num1 + num2).toFixed(6);
     }
 
@@ -86,17 +90,20 @@ btns.addEventListener('click', (e) => {
     if(e.target.classList.contains('number')) {
 
         if(isResult) {
-            screen.textContent = '';
-            isResult =false;
+            screen.textContent = ''
+            isResult = false;
+            console.log("ee")
         }
         // Allows user to enter digits for second number
         if(isSecondNumber) {
 
             if(screen.textContent == 0 && !isfloat) {
+                
                 screen.textContent = e.target.textContent;
             }
             else {
-                screen.textContent = screen.textContent + e.target.textContent;
+                
+                screen.textContent = Number(screen.textContent + e.target.textContent);
             }
             
         }
@@ -107,6 +114,7 @@ btns.addEventListener('click', (e) => {
             isSecondNumber = true;
             isfloat = false;
             screen.textContent = e.target.textContent;
+            console.log('error')
         }
         
         // Allows user to enter the first number 
@@ -133,6 +141,8 @@ btns.addEventListener('click', (e) => {
             if(isFirstNumber) {
                 firstNumber = Number(screen.textContent);
             }
+
+            
         }  
         else if (isSecondNumber && isOperatorSelected) { 
             // Computes and stores the answer as the new first number and allows user to enter new second number
@@ -171,16 +181,37 @@ btns.addEventListener('click', (e) => {
         isFirstNumber = true;
         isSecondNumber = false;
         isOperatorSelected = false;
+        isfloat = false;
+        isResult = false
         screen.textContent = 0;
         
 
     }
 
     if(e.target.id == 'float-btn') {
-        if (!isfloat) {
+
+         if (!isfloat) {
             screen.textContent = Number(screen.textContent) + ".";
             isfloat = true;
         }
+
+        if (isResult) {
+            screen.textContent ='0.'
+            isResult = false;
+            isfloat = true;
+        }
+      
+       
+
+        if (!firstNumber == 0) {
+            screen.textContent = "0."
+            isFirstNumber = false;
+            isSecondNumber = true;
+            isfloat = true;
+            
+            
+        }
+    
         
     }
 
@@ -193,8 +224,11 @@ btns.addEventListener('click', (e) => {
 
             isSecondNumber = false;
             isFirstNumber = true;
+            firstNumber = 0;
+            secondNumber = 0;
             isOperatorSelected = false;
             isResult = true;
+            isfloat = false;
         
 
         }
