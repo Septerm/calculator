@@ -3,9 +3,13 @@
 let firstNumber = 0;
 let secondNumber = 0;
 let operation = '';
+
+
 let isFirstNumber = true;
 let isSecondNumber = false;
 let isOperatorSelected = false;
+let isfloat = false;
+let isResult = false;
 
 const btns = document.querySelector('#buttons');
 const screen = document.querySelector('#screen');
@@ -39,16 +43,16 @@ function operate(firstNumber, secondNumber, operation) {
     switch (operation) {
 
         case '+':
-            return add(firstNumber , secondNumber);
+            return add(firstNumber , secondNumber).toFixed(5);
             break;
         case '-':
-            return subtract(firstNumber, secondNumber);
+            return subtract(firstNumber, secondNumber).toFixed(5);
             break;
         case 'x':
-            return multiply(firstNumber, secondNumber);
+            return multiply(firstNumber, secondNumber).toFixed(5);
             break;
         case '/':
-            return divide(firstNumber, secondNumber);
+            return divide(firstNumber, secondNumber).toFixed(5);
             break;
     }
 
@@ -60,6 +64,10 @@ btns.addEventListener('click', (e) => {
 
     if(e.target.classList.contains('number')) {
 
+        if(isResult) {
+            screen.textContent = '';
+            isResult =false;
+        }
         // Allows user to enter digits for second number
         if(isSecondNumber) {
             screen.textContent = screen.textContent + e.target.textContent;
@@ -69,12 +77,13 @@ btns.addEventListener('click', (e) => {
         if (isFirstNumber && isOperatorSelected) {
             isFirstNumber = false;
             isSecondNumber = true;
+            isfloat = false;
             screen.textContent = e.target.textContent;
         }
         
         // Allows user to enter the first number 
         if(isFirstNumber) {
-            if (screen.textContent == 0) {
+            if (screen.textContent == 0 && !isfloat) {
                 // Allows user to enter the first digit for the first number 
                 screen.textContent = e.target.textContent;
             }
@@ -121,8 +130,7 @@ btns.addEventListener('click', (e) => {
             case '/':
                 operation = '/';
                 break;
-            default:
-                sc
+                
 
         }
     }
@@ -140,6 +148,14 @@ btns.addEventListener('click', (e) => {
 
     }
 
+    if(e.target.id == 'float-btn') {
+        if (!isfloat) {
+            screen.textContent = Number(screen.textContent) + ".";
+            isfloat = true;
+        }
+        
+    }
+
     if(e.target.id == 'equal') {
 
         if( isSecondNumber && isOperatorSelected) {
@@ -148,7 +164,9 @@ btns.addEventListener('click', (e) => {
             firstNumber = operate(firstNumber, secondNumber, operation);
 
             isSecondNumber = false;
-            isFirstNumber = true
+            isFirstNumber = true;
+            isOperatorSelected = false;
+            isResult = true;
         
 
         }
